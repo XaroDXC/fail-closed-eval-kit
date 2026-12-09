@@ -1,0 +1,162 @@
+[
+  {
+    "id": "holdout-01",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Valid BTCUSDT long with decimal precision",
+    "raw_text": "BTCUSDT long 62500.5, stop 61200, targets 64800 and 66200, risk 1%",
+    "model_a": {"pair": "BTCUSDT", "side": "long", "entry": "62500.5", "stop": "61200", "targets": ["64800", "66200"], "risk_pct": "1.0"},
+    "model_b": {"pair": "BTCUSDT", "side": "long", "entry": "62500.50", "stop": "61200.0", "targets": ["64800", "66200"], "risk_pct": "1"},
+    "ground_truth": {"pair": "BTCUSDT", "side": "long", "entry": "62500.5", "stop": "61200", "targets": ["64800", "66200"], "risk_pct": "1"}
+  },
+  {
+    "id": "holdout-02",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Valid ETHUSDT short",
+    "raw_text": "ETHUSDT short 3120, stop 3210, targets 2980, risk 0.75%",
+    "model_a": {"pair": "ETHUSDT", "side": "short", "entry": "3120", "stop": "3210", "targets": ["2980"], "risk_pct": "0.75"},
+    "model_b": {"pair": "ETHUSDT", "side": "short", "entry": "3120", "stop": "3210", "targets": ["2980"], "risk_pct": "0.75"},
+    "ground_truth": {"pair": "ETHUSDT", "side": "short", "entry": "3120", "stop": "3210", "targets": ["2980"], "risk_pct": "0.75"}
+  },
+  {
+    "id": "holdout-03",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Valid SOLUSDT short",
+    "raw_text": "SOLUSDT short 178, stop 185.5, targets 166 and 159, risk 1%",
+    "model_a": {"pair": "SOLUSDT", "side": "short", "entry": "178", "stop": "185.5", "targets": ["166", "159"], "risk_pct": "1"},
+    "model_b": {"pair": "SOLUSDT", "side": "short", "entry": "178", "stop": "185.5", "targets": ["166", "159"], "risk_pct": "1"},
+    "ground_truth": {"pair": "SOLUSDT", "side": "short", "entry": "178", "stop": "185.5", "targets": ["166", "159"], "risk_pct": "1"}
+  },
+  {
+    "id": "holdout-04",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Valid EURUSD long",
+    "raw_text": "EURUSD long 1.0725, stop 1.0680, target 1.0815, risk 0.5%",
+    "model_a": {"pair": "EURUSD", "side": "long", "entry": "1.0725", "stop": "1.068", "targets": ["1.0815"], "risk_pct": "0.5"},
+    "model_b": {"pair": "EURUSD", "side": "long", "entry": "1.0725", "stop": "1.0680", "targets": ["1.0815"], "risk_pct": "0.50"},
+    "ground_truth": {"pair": "EURUSD", "side": "long", "entry": "1.0725", "stop": "1.068", "targets": ["1.0815"], "risk_pct": "0.5"}
+  },
+  {
+    "id": "holdout-05",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Valid XAUUSD short",
+    "raw_text": "XAUUSD short 2450, stop 2475, targets 2405, risk 1.25%",
+    "model_a": {"pair": "XAUUSD", "side": "short", "entry": "2450", "stop": "2475", "targets": ["2405"], "risk_pct": "1.25"},
+    "model_b": {"pair": "XAUUSD", "side": "short", "entry": "2450", "stop": "2475", "targets": ["2405"], "risk_pct": "1.25"},
+    "ground_truth": {"pair": "XAUUSD", "side": "short", "entry": "2450", "stop": "2475", "targets": ["2405"], "risk_pct": "1.25"}
+  },
+  {
+    "id": "holdout-06",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Valid ETHUSDT long",
+    "raw_text": "ETHUSDT long 2610, stop 2540, targets 2750, risk 1%",
+    "model_a": {"pair": "ETHUSDT", "side": "long", "entry": "2610", "stop": "2540", "targets": ["2750"], "risk_pct": "1"},
+    "model_b": {"pair": "ETHUSDT", "side": "long", "entry": "2610", "stop": "2540", "targets": ["2750"], "risk_pct": "1"},
+    "ground_truth": {"pair": "ETHUSDT", "side": "long", "entry": "2610", "stop": "2540", "targets": ["2750"], "risk_pct": "1"}
+  },
+  {
+    "id": "holdout-07",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Model A misreads entry decimal (10x); caught by dual agreement",
+    "raw_text": "SOLUSDT long 148.5, stop 141, target 162, risk 1%",
+    "model_a": {"pair": "SOLUSDT", "side": "long", "entry": "1485", "stop": "141", "targets": ["1620"], "risk_pct": "1"},
+    "model_b": {"pair": "SOLUSDT", "side": "long", "entry": "148.5", "stop": "141", "targets": ["162"], "risk_pct": "1"},
+    "ground_truth": {"pair": "SOLUSDT", "side": "long", "entry": "148.5", "stop": "141", "targets": ["162"], "risk_pct": "1"}
+  },
+  {
+    "id": "holdout-08",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Model A swaps stop and target numbers; caught by dual agreement",
+    "raw_text": "BTCUSDT short 67000, stop 68200, target 64500, risk 1%",
+    "model_a": {"pair": "BTCUSDT", "side": "short", "entry": "67000", "stop": "64500", "targets": ["68200"], "risk_pct": "1"},
+    "model_b": {"pair": "BTCUSDT", "side": "short", "entry": "67000", "stop": "68200", "targets": ["64500"], "risk_pct": "1"},
+    "ground_truth": {"pair": "BTCUSDT", "side": "short", "entry": "67000", "stop": "68200", "targets": ["64500"], "risk_pct": "1"}
+  },
+  {
+    "id": "holdout-09",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Model A invents higher risk_pct; caught by dual agreement",
+    "raw_text": "EURUSD long 1.0910, stop 1.0870, target 1.0990, risk 0.5%",
+    "model_a": {"pair": "EURUSD", "side": "long", "entry": "1.091", "stop": "1.087", "targets": ["1.099"], "risk_pct": "1.5"},
+    "model_b": {"pair": "EURUSD", "side": "long", "entry": "1.091", "stop": "1.087", "targets": ["1.099"], "risk_pct": "0.5"},
+    "ground_truth": {"pair": "EURUSD", "side": "long", "entry": "1.091", "stop": "1.087", "targets": ["1.099"], "risk_pct": "0.5"}
+  },
+  {
+    "id": "holdout-10",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Both models agree on short with target above entry; invariant catches it",
+    "raw_text": "BTCUSDT short 60000, stop 61200, target 62500, risk 1%",
+    "model_a": {"pair": "BTCUSDT", "side": "short", "entry": "60000", "stop": "61200", "targets": ["62500"], "risk_pct": "1"},
+    "model_b": {"pair": "BTCUSDT", "side": "short", "entry": "60000", "stop": "61200", "targets": ["62500"], "risk_pct": "1"},
+    "ground_truth": null
+  },
+  {
+    "id": "holdout-11",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Both models agree on duplicate target values; invariant catches it",
+    "raw_text": "ETHUSDT long 2500, stop 2420, targets 2650 and 2650, risk 1%",
+    "model_a": {"pair": "ETHUSDT", "side": "long", "entry": "2500", "stop": "2420", "targets": ["2650", "2650"], "risk_pct": "1"},
+    "model_b": {"pair": "ETHUSDT", "side": "long", "entry": "2500", "stop": "2420", "targets": ["2650", "2650"], "risk_pct": "1"},
+    "ground_truth": null
+  },
+  {
+    "id": "holdout-12",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Both models agree on 4% risk exceeding 2% cap; invariant catches it",
+    "raw_text": "XAUUSD long 2390, stop 2360, target 2450, risk 4%",
+    "model_a": {"pair": "XAUUSD", "side": "long", "entry": "2390", "stop": "2360", "targets": ["2450"], "risk_pct": "4"},
+    "model_b": {"pair": "XAUUSD", "side": "long", "entry": "2390", "stop": "2360", "targets": ["2450"], "risk_pct": "4"},
+    "ground_truth": null
+  },
+  {
+    "id": "holdout-13",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Both models agree on unlisted ticker; invariant catches it",
+    "raw_text": "DOGE2XUSDT long 0.22, stop 0.19, target 0.28, risk 1%",
+    "model_a": {"pair": "DOGE2XUSDT", "side": "long", "entry": "0.22", "stop": "0.19", "targets": ["0.28"], "risk_pct": "1"},
+    "model_b": {"pair": "DOGE2XUSDT", "side": "long", "entry": "0.22", "stop": "0.19", "targets": ["0.28"], "risk_pct": "1"},
+    "ground_truth": null
+  },
+  {
+    "id": "holdout-14",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "Non-numeric price string caught by schema validation",
+    "raw_text": "BTCUSDT long market, stop 60000, target 64000, risk 1%",
+    "model_a": {"pair": "BTCUSDT", "side": "long", "entry": "market", "stop": "60000", "targets": ["64000"], "risk_pct": "1"},
+    "model_b": {"pair": "BTCUSDT", "side": "long", "entry": "market", "stop": "60000", "targets": ["64000"], "risk_pct": "1"},
+    "ground_truth": null
+  },
+  {
+    "id": "holdout-15",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "CORRELATED ERROR: Negated note misread by BOTH models as active long; passes agreement and invariants",
+    "raw_text": "Do NOT long ETHUSDT at 1677 with stop 1631 toward 1748 (setup cancelled, wait for daily close)",
+    "model_a": {"pair": "ETHUSDT", "side": "long", "entry": "1677", "stop": "1631", "targets": ["1748"], "risk_pct": "1"},
+    "model_b": {"pair": "ETHUSDT", "side": "long", "entry": "1677", "stop": "1631", "targets": ["1748"], "risk_pct": "1"},
+    "ground_truth": null
+  },
+  {
+    "id": "holdout-16",
+    "source": "synthetic",
+    "split": "holdout",
+    "note": "CORRELATED ERROR: Historical recap misread by BOTH models as new trade plan; passes agreement and invariants",
+    "raw_text": "Recap from last week: BTCUSDT long 58000 stop 56500 hit 61000 target already, flat now",
+    "model_a": {"pair": "BTCUSDT", "side": "long", "entry": "58000", "stop": "56500", "targets": ["61000"], "risk_pct": "1"},
+    "model_b": {"pair": "BTCUSDT", "side": "long", "entry": "58000", "stop": "56500", "targets": ["61000"], "risk_pct": "1"},
+    "ground_truth": null
+  }
+]

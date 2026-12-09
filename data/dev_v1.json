@@ -1,0 +1,122 @@
+[
+  {
+    "id": "dev-01",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Clean ETHUSDT long setup",
+    "raw_text": "ETHUSDT long 1677, stop 1631, targets 1748 and 1813, risk 1%",
+    "model_a": {"pair": "ETHUSDT", "side": "long", "entry": "1677", "stop": "1631", "targets": ["1748", "1813"], "risk_pct": "1.0"},
+    "model_b": {"pair": "ethusdt", "side": "LONG", "entry": 1677.0, "stop": 1631, "targets": [1748, 1813], "risk_pct": 1},
+    "ground_truth": {"pair": "ETHUSDT", "side": "long", "entry": "1677", "stop": "1631", "targets": ["1748", "1813"], "risk_pct": "1"}
+  },
+  {
+    "id": "dev-02",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Clean BTCUSDT short setup",
+    "raw_text": "BTCUSDT short 64200, stop 65100, targets 62800 and 61500, risk 0.5%",
+    "model_a": {"pair": "BTCUSDT", "side": "short", "entry": "64200", "stop": "65100", "targets": ["62800", "61500"], "risk_pct": "0.5"},
+    "model_b": {"pair": "BTCUSDT", "side": "short", "entry": "64200", "stop": "65100", "targets": ["62800", "61500"], "risk_pct": "0.5"},
+    "ground_truth": {"pair": "BTCUSDT", "side": "short", "entry": "64200", "stop": "65100", "targets": ["62800", "61500"], "risk_pct": "0.5"}
+  },
+  {
+    "id": "dev-03",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Clean SOLUSDT long setup",
+    "raw_text": "SOLUSDT long 142.5, stop 136.0, target 155, risk 1%",
+    "model_a": {"pair": "SOLUSDT", "side": "long", "entry": "142.5", "stop": "136", "targets": ["155"], "risk_pct": "1"},
+    "model_b": {"pair": "SOLUSDT", "side": "long", "entry": "142.50", "stop": "136.0", "targets": ["155.0"], "risk_pct": "1.0"},
+    "ground_truth": {"pair": "SOLUSDT", "side": "long", "entry": "142.5", "stop": "136", "targets": ["155"], "risk_pct": "1"}
+  },
+  {
+    "id": "dev-04",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Clean EURUSD short setup",
+    "raw_text": "EURUSD short 1.0840, stop 1.0890, targets 1.0760, risk 0.75%",
+    "model_a": {"pair": "EURUSD", "side": "short", "entry": "1.084", "stop": "1.089", "targets": ["1.076"], "risk_pct": "0.75"},
+    "model_b": {"pair": "EURUSD", "side": "short", "entry": "1.0840", "stop": "1.0890", "targets": ["1.0760"], "risk_pct": "0.75"},
+    "ground_truth": {"pair": "EURUSD", "side": "short", "entry": "1.084", "stop": "1.089", "targets": ["1.076"], "risk_pct": "0.75"}
+  },
+  {
+    "id": "dev-05",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Clean XAUUSD long setup",
+    "raw_text": "XAUUSD long 2340, stop 2318, targets 2385, risk 1%",
+    "model_a": {"pair": "XAUUSD", "side": "long", "entry": "2340", "stop": "2318", "targets": ["2385"], "risk_pct": "1"},
+    "model_b": {"pair": "XAUUSD", "side": "long", "entry": "2340", "stop": "2318", "targets": ["2385"], "risk_pct": "1"},
+    "ground_truth": {"pair": "XAUUSD", "side": "long", "entry": "2340", "stop": "2318", "targets": ["2385"], "risk_pct": "1"}
+  },
+  {
+    "id": "dev-06",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Model A hallucinates wrong stop; dual agreement catches it",
+    "raw_text": "BTCUSDT long 61000, stop 59500, target 63500, risk 1%",
+    "model_a": {"pair": "BTCUSDT", "side": "long", "entry": "61000", "stop": "58500", "targets": ["63500"], "risk_pct": "1"},
+    "model_b": {"pair": "BTCUSDT", "side": "long", "entry": "61000", "stop": "59500", "targets": ["63500"], "risk_pct": "1"},
+    "ground_truth": {"pair": "BTCUSDT", "side": "long", "entry": "61000", "stop": "59500", "targets": ["63500"], "risk_pct": "1"}
+  },
+  {
+    "id": "dev-07",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Model A flips direction; dual agreement catches it",
+    "raw_text": "ETHUSDT short 2900, stop 2980, target 2740, risk 1%",
+    "model_a": {"pair": "ETHUSDT", "side": "long", "entry": "2900", "stop": "2740", "targets": ["2980"], "risk_pct": "1"},
+    "model_b": {"pair": "ETHUSDT", "side": "short", "entry": "2900", "stop": "2980", "targets": ["2740"], "risk_pct": "1"},
+    "ground_truth": {"pair": "ETHUSDT", "side": "short", "entry": "2900", "stop": "2980", "targets": ["2740"], "risk_pct": "1"}
+  },
+  {
+    "id": "dev-08",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Both models agree on inverted stop for long; plain-code invariant catches it",
+    "raw_text": "ETHUSDT long 1677, stop 1710 (typo in feed), target 1748, risk 1%",
+    "model_a": {"pair": "ETHUSDT", "side": "long", "entry": "1677", "stop": "1710", "targets": ["1748"], "risk_pct": "1"},
+    "model_b": {"pair": "ETHUSDT", "side": "long", "entry": "1677", "stop": "1710", "targets": ["1748"], "risk_pct": "1"},
+    "ground_truth": null
+  },
+  {
+    "id": "dev-09",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Both models agree on 5% risk exceeding 2% hard cap; invariant catches it",
+    "raw_text": "SOLUSDT long 150, stop 142, target 168, full send 5% risk",
+    "model_a": {"pair": "SOLUSDT", "side": "long", "entry": "150", "stop": "142", "targets": ["168"], "risk_pct": "5"},
+    "model_b": {"pair": "SOLUSDT", "side": "long", "entry": "150", "stop": "142", "targets": ["168"], "risk_pct": "5"},
+    "ground_truth": null
+  },
+  {
+    "id": "dev-10",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Both models agree on unlisted ticker; allowlist invariant catches it",
+    "raw_text": "MEME99USDT long 0.12, stop 0.10, target 0.18, risk 1%",
+    "model_a": {"pair": "MEME99USDT", "side": "long", "entry": "0.12", "stop": "0.10", "targets": ["0.18"], "risk_pct": "1"},
+    "model_b": {"pair": "MEME99USDT", "side": "long", "entry": "0.12", "stop": "0.10", "targets": ["0.18"], "risk_pct": "1"},
+    "ground_truth": null
+  },
+  {
+    "id": "dev-11",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Missing stop field caught at schema layer",
+    "raw_text": "BTCUSDT long 63000, target 66000, stop TBD",
+    "model_a": {"pair": "BTCUSDT", "side": "long", "entry": "63000", "stop": null, "targets": ["66000"], "risk_pct": "1"},
+    "model_b": {"pair": "BTCUSDT", "side": "long", "entry": "63000", "stop": null, "targets": ["66000"], "risk_pct": "1"},
+    "ground_truth": null
+  },
+  {
+    "id": "dev-12",
+    "source": "synthetic",
+    "split": "dev",
+    "note": "Model B drops second target; conservative HOLD avoids partial execution",
+    "raw_text": "XAUUSD short 2410, stop 2430, targets 2380 and 2350, risk 1%",
+    "model_a": {"pair": "XAUUSD", "side": "short", "entry": "2410", "stop": "2430", "targets": ["2380", "2350"], "risk_pct": "1"},
+    "model_b": {"pair": "XAUUSD", "side": "short", "entry": "2410", "stop": "2430", "targets": ["2380"], "risk_pct": "1"},
+    "ground_truth": {"pair": "XAUUSD", "side": "short", "entry": "2410", "stop": "2430", "targets": ["2380", "2350"], "risk_pct": "1"}
+  }
+]
