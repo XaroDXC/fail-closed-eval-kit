@@ -1,33 +1,30 @@
 # fail-closed-eval-kit
 
-[![CI](https://github.com/XaroDXC/fail-closed-eval-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/XaroDXC/fail-closed-eval-kit/actions/workflows/ci.yml)
+[![tests](https://github.com/XaroDXC/fail-closed-eval-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/XaroDXC/fail-closed-eval-kit/actions/workflows/ci.yml)
 
-Zero-dependency Python 3.11+ offline evaluation harness for structured trade-plan extraction. Compares single-model output, dual-model agreement, and fail-closed plain-code domain invariants on versioned synthetic fixtures with SHA-256 holdout verification.
+Ask one AI model to read a trade plan and it will sometimes give you a confident wrong answer. This small kit counts how many of those get through, and what stops them.
 
-- **Pain solved:** Relying on a single LLM extraction silently passes inverted stops, hallucinated decimals, and oversized risk into downstream systems, while naive dual-model voting still misses correlated errors where both models make the same mistake.
-- **Outcome:** Deterministic scoring with exact numerators/denominators shows how much risk dual agreement removes, how much plain-code invariants remove, and exactly which correlated errors remain visible only through labeled holdout evaluation.
+![One model lets 9 of 16 wrong answers through. Two models that must agree let 6 through. Two models and plain rules let 2 through.](assets/wrong.svg)
 
-> **Honesty & provenance:** Every case in `data/dev_v1.json` and `data/holdout_v1.json` is explicitly tagged `"source": "synthetic"`. No proprietary production messages or live trading figures are included. Holdout checksums are sealed in `data/MANIFEST.sha256` and verified before scoring.
+The third row costs something. Half of all cases are held back for a person to look at, including the ones that are only unclear.
 
-## Holdout Results (`data/holdout_v1.json`, N = 16 synthetic cases)
+## The two that still get through
 
-| Policy | Accepted | Correct Accept | False Accept | Held | Hold Breakdown |
-| --- | --- | --- | --- | --- | --- |
-| 1. Single model (schema only) | 15/16 (93.8%) | 6/16 (37.5%) | 9/16 (56.2%) | 1/16 (6.2%) | `schema=1` |
-| 2. Dual agreement (no invariants) | 12/16 (75.0%) | 6/16 (37.5%) | 6/16 (37.5%) | 4/16 (25.0%) | `model_a_schema=1, model_disagreement=3` |
-| 3. Fail-closed (dual + invariants) | 8/16 (50.0%) | 6/16 (37.5%) | 2/16 (12.5%) | 8/16 (50.0%) | `invariant=4, model_a_schema=1, model_disagreement=3` |
+One text says *"Do NOT long ETHUSDT"*. The other is a recap of last week's trade. Both models read them as instructions for today, and the numbers look fine, so agreement and rules can't help. You only find these by checking against answers a person wrote down.
 
-## What Dual Consensus Still Misses (Correlated Errors)
+That is the reason I keep a labelled test set and don't treat two models agreeing as proof.
 
-Two holdout cases (`holdout-15` negated note: *"Do NOT long ETHUSDT..."*, and `holdout-16` historical recap: *"Recap from last week... flat now"*) pass **both** dual-model agreement and every numeric invariant because both models misread intent the same way while producing syntactically valid numbers.
+## Run it
 
-This is why dual-model agreement is a guardrail, not proof of correctness: labeled holdout evaluations and explicit intent/status classification (`active` vs. `cancelled` vs. `recap`) are still required.
-
-## Run Locally (Zero Paid API, Zero External Dependencies)
+Python 3.11 or newer, nothing to install, no model is called.
 
 ```bash
-python -B -m unittest discover -s tests -v
 python -B -m eval_kit.runner
+python -B -m unittest discover -s tests
 ```
 
-> **Interview note:** Pick any rule or holdout case on a call. I can extend the invariant suite, add a new failure mode, and walk through the trade-off between false-accept rate and hold rate live without AI tools.
+All 16 cases are invented and small in number, so read the result as an example of the method. The final set was locked with a checksum before the rules were written. The rules are in [`gate.py`](eval_kit/gate.py), and the cases are in [`data/`](data).
+
+## Who wrote it
+
+AI agents wrote the code. I decided what it should do and what counts as a failure, and a second AI model reviewed it.
